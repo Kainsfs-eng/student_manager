@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список студентов</title>
+</head>
+<body>
+    <h1>Список студентов</h1>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Поиск по имени, группе, телефону" value="{{ query|default:'' }}">
+        <button type="submit">Найти</button>
+    </form>
+
+    <hr>
+
+    {% for student in students %}
+        <div>
+            <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+            <p>Группа: {{ student.group }}</p>
+            <p>Телефон: {{ student.phone_number }}</p>
+            <p>Email: {{ student.email }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Студентов пока нет.</p>
+    {% endfor %}
+</body>
+</html>
